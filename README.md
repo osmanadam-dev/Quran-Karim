@@ -134,3 +134,9 @@ Offline Quran access requires the app to be opened once while online so the shel
 ## Data Sources and AI Disclosure
 
 Quran text, translations, word data, and recitations are fetched from public Quran data providers. AI Tafsir and study tools are g
+
+## 👤 Author
+
+**Osman Adam**
+- GitHub: [@osmanadam-dev](https://github.com/osmanadam-dev)
+- Portfolio: [lnk.bio/osmanadam-dev](https://lnk.bio/osmanadam-dev)
