@@ -1,0 +1,11 @@
+{
+  "name": "Quran-Karim",
+  "description": "Quran-Karim is An AI-powered Quran platform with complete reader, audio recitations, interactive Tafsir, semantic verse search, morphological analysis, and Tadabbur companion.",
+  "requestFramePermissions": [
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

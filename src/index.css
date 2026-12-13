@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg: #f5ede0;
+    --paper: #fbf7ee;
+    --paper-card: #fdfbf7;
+    --ink: #2b1f17;
+    --ink-soft: #634f43;
+    --gold: #9e6f21;
+    --gold-light: #dfc187;
+    --emerald: #14532d;
+    --accent: #15803d;
+    --border: #dfd0bc;
+    --border-ornate: #cfb895;
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'Tajawal', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html[dir="ltr"] body {
+    font-family: 'Plus Jakarta Sans', 'Tajawal', system-ui, -apple-system, sans-serif;
+  }
+
+  html.light body {
+    --bg: #f8fafc;
+    --paper: #ffffff;
+    --paper-card: #f8fafc;
+    --ink: #0f172a;
+    --ink-soft: #475569;
+    --border: #e2e8f0;
+    --border-ornate: #cbd5e1;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  html.sepia body {
+    --bg: #f5ede0;
+    --paper: #fbf7ee;
+    --paper-card: #fdfbf7;
+    --ink: #2b1f17;
+    --ink-soft: #634f43;
+    --gold: #9e6f21;
+    --gold-light: #dfc187;
+    --emerald: #14532d;
+    --accent: #15803d;
+    --border: #dfd0bc;
+    --border-ornate: #cfb895;
+    background-color: #f5ede0;
+    color: #2b1f17;
+  }
+
+  html.dark body {
+    --bg: #0c0a09;
+    --paper: #171412;
+    --paper-card: #1c1917;
+    --ink: #f5f5f4;
+    --ink-soft: #a8a29e;
+    --border: #292524;
+    --border-ornate: #44403c;
+    background-color: #0c0a09;
+    color: #f5f5f4;
+  }
+}
+
+/* Override Tailwind v4 .sepia utility filter so theme class never washes colors */
+html.sepia {
+  filter: none;
+}
+
+.font-quran {
+  font-family: 'Amiri Quran', 'Amiri', 'Scheherazade New', serif;
+}
+
+.font-arabic {
+  font-family: 'Amiri', 'Scheherazade New', serif;
+}
+
+.font-tajawal {
+  font-family: 'Tajawal', 'Cairo', 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-uthmani {
+  font-family: 'Amiri Quran', 'Amiri', 'Noto Naskh Arabic', serif;
+}
+
+.font-indopak {
+  font-family: 'Noto Nastaliq Urdu', 'Gulzar', 'Lateef', 'Scheherazade New', serif;
+  line-height: 2.2 !important;
+}
+
+.font-warsh {
+  font-family: 'Amiri Quran', 'Scheherazade New', 'Noto Naskh Arabic', serif;
+  letter-spacing: 0.02em;
+}
+
+.font-naskh {
+  font-family: 'Scheherazade New', 'Noto Naskh Arabic', serif;
+}
+
+.font-digital {
+  font-family: 'Cairo', 'Noto Naskh Arabic', sans-serif;
+}
+
+.font-arabic,
+.font-quran,
+.font-uthmani,
+.font-indopak,
+.font-warsh,
+.font-naskh,
+.font-digital,
+.font-tajawal,
+html[dir="rtl"] body {
+  letter-spacing: 0 !important;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+html.light ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+html.sepia ::-webkit-scrollbar-track {
+  background: #f1e5d2;
+}
+html.sepia ::-webkit-scrollbar-thumb {
+  background: #cfb895;
+  border-radius: 9999px;
+}
+html.sepia ::-webkit-scrollbar-thumb:hover {
+  background: #9e6f21;
+}
+
+/* Ayah end symbol styling */
+.ayah-number-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Utility animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Audio Waveform Equalizer Keyframes */
+@keyframes soundWave {
+  0% {
+    height: 4px;
+    opacity: 0.4;
+  }
+  50% {
+    height: 24px;
+    opacity: 1;
+  }
+  100% {
+    height: 4px;
+    opacity: 0.4;
+  }
+}
+
+.soundwave-bar {
+  display: inline-block;
+  width: 3px;
+  border-radius: 9999px;
+  transform-origin: bottom;
+  transition: height 0.15s ease;
+}
+
+.soundwave-bar.active {
+  animation: soundWave 1.2s ease-in-out infinite alternate;
+}
+
